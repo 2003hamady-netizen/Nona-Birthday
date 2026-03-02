@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Nona 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f0f14,#1a0d1a,#140014);
+overflow:hidden;
+color:#fff;
+}
+
+.card{
+position:relative;
+padding:40px 60px;
+border-radius:25px;
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(20px);
+text-align:center;
+box-shadow:0 0 40px rgba(255,105,180,.25);
+animation:fade 1.5s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(30px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+font-size:2.7em;
+background:linear-gradient(90deg,#ff4da6,#ff99cc);
+-webkit-background-clip:text;
+color:transparent;
+}
+
+.age{
+margin:10px 0 20px;
+font-size:1.2em;
+color:#ffb6d9;
+}
+
+#text{
+font-size:1.1em;
+min-height:70px;
+margin-bottom:25px;
+}
+
+button{
+padding:12px 28px;
+border:none;
+border-radius:30px;
+background:linear-gradient(90deg,#ff4da6,#ff80bf);
+color:white;
+font-size:1em;
+cursor:pointer;
+transition:.3s;
+box-shadow:0 0 15px #ff4da6;
+}
+
+button:hover{
+transform:scale(1.07);
+box-shadow:0 0 25px #ff4da6;
+}
+
+.hearts span{
+position:absolute;
+bottom:-20px;
+color:#ff4da6;
+animation:float 6s linear infinite;
+font-size:20px;
+}
+
+@keyframes float{
+0%{transform:translateY(0) scale(1);opacity:1}
+100%{transform:translateY(-100vh) scale(1.8);opacity:0}
+}
+
+.hidden{
+opacity:0;
+transform:translateY(20px);
+transition:.6s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<h1>Happy Birthday Nona 💖</h1>
+<div class="age">21 years of magic ✨</div>
+<div id="text"></div>
+<button onclick="showMsg()">شي زياده من القلب🥰</button>
+
+<div id="secret" class="hidden" style="margin-top:20px;color:#ffb6d9;">
+You are not just special…  
+You are my favorite person, my peace, and my sweetest destiny.  
+Forever here to ur happy moments 🥰🥳
+</div>
+</div>
+
+<div class="hearts"></div>
+
+<script>
+const msg = "My baby Sajeda, every year you grow more beautiful, more magical, and more unforgettable. i will always love u and trying to make u happy my lovely jeda🥳";
+let i=0;
+function type(){
+if(i<msg.length){
+document.getElementById("text").innerHTML+=msg.charAt(i);
+i++;
+setTimeout(type,40);
+}
+}
+type();
+
+function showMsg(){
+document.getElementById("secret").classList.add("show");
+}
+
+function hearts(){
+const heart=document.createElement("span");
+heart.innerHTML="❤";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+10)+"px";
+document.querySelector(".hearts").appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+}
+setInterval(hearts,300);
+</script>
+
+</body>
+</html>
